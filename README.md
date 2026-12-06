@@ -1,5 +1,7 @@
 # NLP Political Tweet Analysis
 
+Fork of [beatricecitterio/nlp-political-tweet-analysis](https://github.com/beatricecitterio/nlp-political-tweet-analysis).
+
 This repository provides a comprehensive pipeline for the analysis, classification, and generation of political tweets in Italian. It combines data collection, preprocessing, topic modeling, sentiment analysis, and fine-tuning of language models to study political discourse on social media.
 
 This was the project for the course "Language Technology" at Bocconi University by:
@@ -27,18 +29,19 @@ The project is organized around the following core tasks:
 ## Repository Structure
     .
     ├── files/                              # Data files (baselines, finetuned, train)
-    ├── fine_tuning/                        # Fine-tuning scripts and configs
-    │ ├── minerva-350M/
+    ├── fine_tuning/                        # LoRA fine-tuning of Minerva (4-bit) for tweet generation
+    │ ├── minerva-350M/                     # LoRA adapter weights
     │ └── minerva-1B/
     ├── gen/                                # Generated datasets
     ├── politicians_data/                   # Raw and processed data about politicians
     ├── results/                            # Topic modeling results
+    ├── train_data/, test_data/             # PoliticIT (EVALITA 2023) tweets with ideology labels
     ├── sentiment_analysis/                 # Sentiment analysis notebooks and scripts
     │ ├── active_learning_sentiment.ipynb
     │ ├── sentiment_base.ipynb
     │ ├── clean_data.ipynb
     │ ├── results_sentiment/                # Sentiment analysis results on generated data
-    │ └── model_sentiment/                  # Custom sentiment model files
+    │ └── model_sentiment/                  # Custom sentiment model files (weights in Git LFS)
     ├── gen_util.ipynb
     ├── politics.ipynb
     ├── topic_classifier.ipynb
@@ -50,3 +53,5 @@ The project is organized around the following core tasks:
     └── README.md
 
 Please read the included report for all the details about the project and the results obtained.
+
+The sentiment model weights are stored with [Git LFS](https://git-lfs.com): run `git lfs install` before cloning to get them. The fine-tuning scripts log to Weights & Biases and download the base Minerva models from Hugging Face, so they need your own tokens, passed to the empty `login(...)` calls in `fine_tuning/`.
